@@ -1,0 +1,20 @@
+.header {
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.header__title {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+@media (max-width: 768px) {
+  .header {
+    padding: var(--space-2) var(--space-3);
+  }
+  .header__title {
+    font-size: 17px;
+  }
+}

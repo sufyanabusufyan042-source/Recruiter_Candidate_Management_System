@@ -1,0 +1,49 @@
+.alert {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  border: 1px solid transparent;
+}
+
+.alert--error {
+  background: var(--color-danger-light);
+  color: #991b1b;
+  border-color: #fecaca;
+}
+
+.alert--success {
+  background: var(--color-success-light);
+  color: #166534;
+  border-color: #bbf7d0;
+}
+
+.alert--warning {
+  background: var(--color-warning-light);
+  color: #92400e;
+  border-color: #fde68a;
+}
+
+.alert--info {
+  background: var(--color-primary-light);
+  color: #1e40af;
+  border-color: #bfdbfe;
+}
+
+.alert__retry {
+  flex-shrink: 0;
+  background: none;
+  border: 1px solid currentColor;
+  color: inherit;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.alert__retry:hover {
+  opacity: 0.8;
+}
