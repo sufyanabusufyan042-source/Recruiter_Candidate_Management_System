@@ -1,0 +1,29 @@
+/* src/variables.css
+   Design tokens — SHARED CONTEXT ke hisaab se.
+   NOTE: Agar team ke paas already ye file exist karti hai, to apni existing file
+   use karein aur ye sirf reference ke liye rakhein — taake meri components
+   bina kisi extra setup ke standalone bhi chal sakein. */
+
+:root {
+  --color-primary: #2563eb;
+  --color-success: #16a34a;
+  --color-warning: #f59e0b;
+  --color-danger: #dc2626;
+  --color-neutral: #6b7280;
+
+  --color-background: #f9fafb;
+  --color-card: #ffffff;
+
+  --radius-base: 10px;
+  --spacing-unit: 8px;
+
+  --font-base-size: 16px;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: var(--font-base-size);
+  background-color: var(--color-background);
+  color: #111827;
+  margin: 0;
+}

@@ -1,0 +1,52 @@
+/* src/components/CandidateForm.css */
+
+.candidate-form {
+  background-color: #ffffff;
+  border-radius: 10px;
+  padding: 24px;
+  max-width: 720px;
+}
+
+.candidate-form__error {
+  background-color: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+  border-radius: 10px;
+  padding: 12px 16px;
+  font-size: 0.9rem;
+  margin-bottom: 16px;
+}
+
+.candidate-form__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 16px;
+}
+
+.candidate-form__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 8px;
+  padding-top: 16px;
+  border-top: 1px solid #e5e7eb;
+}
+
+@media (max-width: 768px) {
+  .candidate-form {
+    padding: 16px;
+    border-radius: 0;
+  }
+
+  .candidate-form__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .candidate-form__actions {
+    flex-direction: column-reverse;
+  }
+
+  .candidate-form__actions > * {
+    width: 100%;
+  }
+}
