@@ -1,0 +1,107 @@
+{
+  "candidates": [
+    {
+      "id": "1",
+      "fullName": "Ayesha Khan",
+      "email": "ayesha.khan@example.com",
+      "phone": "03001234567",
+      "location": "Lahore",
+      "education": "BS Computer Science - Punjab University",
+      "experienceYears": 2,
+      "skills": [
+        "React",
+        "Node.js",
+        "MongoDB"
+      ],
+      "status": "New",
+      "notes": "Strong portfolio, good communicator. Available immediately.",
+      "createdAt": "2026-08-01T10:00:00Z"
+    },
+    {
+      "id": "2",
+      "fullName": "Bilal Ahmed",
+      "email": "bilal.ahmed@example.com",
+      "phone": "03011234567",
+      "location": "Islamabad",
+      "education": "BS Software Engineering - IST",
+      "experienceYears": 4,
+      "skills": [
+        "Java",
+        "Spring Boot",
+        "MySQL"
+      ],
+      "status": "Interview",
+      "notes": "Second interview scheduled for next week.",
+      "createdAt": "2026-08-02T09:30:00Z"
+    },
+    {
+      "id": "3",
+      "fullName": "Sara Malik",
+      "email": "sara.malik@example.com",
+      "phone": "03211234567",
+      "location": "Karachi",
+      "education": "BS Computer Science - FAST NUCES",
+      "experienceYears": 3,
+      "skills": [
+        "Python",
+        "Django",
+        "AWS"
+      ],
+      "status": "Selected",
+      "notes": "Offer letter sent, awaiting confirmation.",
+      "createdAt": "2026-07-28T14:15:00Z"
+    },
+    {
+      "id": "4",
+      "fullName": "Hamza Tariq",
+      "email": "hamza.tariq@example.com",
+      "phone": "03331234567",
+      "location": "Lahore",
+      "education": "BS Information Technology - UET",
+      "experienceYears": 1,
+      "skills": [
+        "React",
+        "CSS",
+        "JavaScript"
+      ],
+      "status": "Rejected",
+      "notes": "Skills did not match the role requirements.",
+      "createdAt": "2026-07-25T11:00:00Z"
+    },
+    {
+      "id": "5",
+      "fullName": "Zainab Hussain",
+      "email": "zainab.hussain@example.com",
+      "phone": "03451234567",
+      "location": "Rawalpindi",
+      "education": "MS Computer Science - QAU",
+      "experienceYears": 5,
+      "skills": [
+        "Node.js",
+        "Express",
+        "MongoDB",
+        "Docker"
+      ],
+      "status": "Interview",
+      "notes": "Strong backend skills, technical round pending.",
+      "createdAt": "2026-08-05T08:45:00Z"
+    },
+    {
+      "id": "6",
+      "fullName": "Usman Ghani",
+      "email": "usman.ghani@example.com",
+      "phone": "03121234567",
+      "location": "Multan",
+      "education": "BS Computer Science - BZU",
+      "experienceYears": 0,
+      "skills": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "status": "New",
+      "notes": "Fresh graduate, eager to learn.",
+      "createdAt": "2026-08-08T16:20:00Z"
+    }
+  ]
+}
