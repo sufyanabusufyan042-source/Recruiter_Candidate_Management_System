@@ -1,0 +1,70 @@
+.candidate-list-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.candidate-list-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.candidate-list-title {
+  margin: 0;
+  font-size: var(--font-size-xxl);
+}
+
+.candidate-list-subtitle {
+  margin: 4px 0 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.candidate-list-filters {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: var(--space-2);
+}
+
+.candidate-list-error {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+}
+
+.candidate-table {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.candidate-table-head {
+  display: grid;
+  grid-template-columns: 2.2fr 1fr 1fr 2fr 1fr;
+  gap: var(--space-2);
+  padding: 0 var(--space-2);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+}
+
+.candidate-table-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+@media (max-width: 768px) {
+  .candidate-list-filters {
+    grid-template-columns: 1fr;
+  }
+
+  .candidate-table-head {
+    display: none; /* header labels reappear per-field on stacked cards */
+  }
+}

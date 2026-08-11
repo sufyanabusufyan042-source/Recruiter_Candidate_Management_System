@@ -1,0 +1,69 @@
+{
+  "candidates": [
+    {
+      "id": "1",
+      "fullName": "Ayesha Khan",
+      "email": "ayesha@example.com",
+      "phone": "03001234567",
+      "location": "Lahore",
+      "education": "BS Computer Science",
+      "experienceYears": 2,
+      "skills": ["React", "Node.js"],
+      "status": "New",
+      "notes": "Strong portfolio, good communicator",
+      "createdAt": "2026-08-01T10:00:00Z"
+    },
+    {
+      "id": "2",
+      "fullName": "Bilal Ahmed",
+      "email": "bilal.ahmed@example.com",
+      "phone": "03211234567",
+      "location": "Karachi",
+      "education": "BS Software Engineering",
+      "experienceYears": 4,
+      "skills": ["Python", "Django", "AWS"],
+      "status": "Interview",
+      "notes": "Second interview scheduled for next week",
+      "createdAt": "2026-07-20T09:30:00Z"
+    },
+    {
+      "id": "3",
+      "fullName": "Hina Raza",
+      "email": "hina.raza@example.com",
+      "phone": "03331234567",
+      "location": "Islamabad",
+      "education": "MS Data Science",
+      "experienceYears": 5,
+      "skills": ["Python", "Machine Learning", "SQL"],
+      "status": "Selected",
+      "notes": "Offer letter sent",
+      "createdAt": "2026-07-15T14:00:00Z"
+    },
+    {
+      "id": "4",
+      "fullName": "Usman Tariq",
+      "email": "usman.tariq@example.com",
+      "phone": "03451234567",
+      "location": "Faisalabad",
+      "education": "BS Computer Science",
+      "experienceYears": 1,
+      "skills": ["JavaScript", "React"],
+      "status": "Rejected",
+      "notes": "Not enough backend experience",
+      "createdAt": "2026-06-28T11:00:00Z"
+    },
+    {
+      "id": "5",
+      "fullName": "Sara Malik",
+      "email": "sara.malik@example.com",
+      "phone": "03011234567",
+      "location": "Lahore",
+      "education": "BS Information Technology",
+      "experienceYears": 3,
+      "skills": ["Node.js", "Express", "MongoDB"],
+      "status": "New",
+      "notes": "",
+      "createdAt": "2026-08-05T08:15:00Z"
+    }
+  ]
+}
