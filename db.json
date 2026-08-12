@@ -8,7 +8,10 @@
       "location": "Lahore",
       "education": "BS Computer Science",
       "experienceYears": 2,
-      "skills": ["React", "Node.js"],
+      "skills": [
+        "React",
+        "Node.js"
+      ],
       "status": "New",
       "notes": "Strong portfolio, good communicator",
       "createdAt": "2026-08-01T10:00:00Z"
@@ -21,7 +24,11 @@
       "location": "Karachi",
       "education": "BS Software Engineering",
       "experienceYears": 4,
-      "skills": ["Python", "Django", "AWS"],
+      "skills": [
+        "Python",
+        "Django",
+        "AWS"
+      ],
       "status": "Interview",
       "notes": "Second interview scheduled for next week",
       "createdAt": "2026-07-20T09:30:00Z"
@@ -34,7 +41,11 @@
       "location": "Islamabad",
       "education": "MS Data Science",
       "experienceYears": 5,
-      "skills": ["Python", "Machine Learning", "SQL"],
+      "skills": [
+        "Python",
+        "Machine Learning",
+        "SQL"
+      ],
       "status": "Selected",
       "notes": "Offer letter sent",
       "createdAt": "2026-07-15T14:00:00Z"
@@ -47,7 +58,10 @@
       "location": "Faisalabad",
       "education": "BS Computer Science",
       "experienceYears": 1,
-      "skills": ["JavaScript", "React"],
+      "skills": [
+        "JavaScript",
+        "React"
+      ],
       "status": "Rejected",
       "notes": "Not enough backend experience",
       "createdAt": "2026-06-28T11:00:00Z"
@@ -60,10 +74,31 @@
       "location": "Lahore",
       "education": "BS Information Technology",
       "experienceYears": 3,
-      "skills": ["Node.js", "Express", "MongoDB"],
+      "skills": [
+        "Node.js",
+        "Express",
+        "MongoDB"
+      ],
       "status": "New",
       "notes": "",
       "createdAt": "2026-08-05T08:15:00Z"
+    },
+    {
+      "fullName": "Muhammad Aoun Khan",
+      "email": "aounkhan934@gmail.com",
+      "phone": "12345678",
+      "location": "Multan",
+      "education": "computer science",
+      "experienceYears": 3,
+      "skills": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "status": "New",
+      "notes": "",
+      "createdAt": "2026-08-12T07:20:03.732Z",
+      "id": "aFwoTzw"
     }
   ]
 }
