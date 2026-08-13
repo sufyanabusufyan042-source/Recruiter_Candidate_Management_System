@@ -2,10 +2,12 @@ import "./Input.css";
 
 /**
  * Shared text/select input with an optional label and error message.
- * Pass `as="select"` + `children` to render a <select> instead of <input>.
+ * Pass `as="select"` + `options={[{value, label}]}` to render a <select>,
+ * or `as="select"` + `children` if you want to write <option> tags manually.
  */
-function Input({ label, id, error, as = "input", children, ...rest }) {
+function Input({ label, id, error, as = "input", children, options, ...rest }) {
   const Tag = as;
+
   return (
     <div className="input-group">
       {label && (
@@ -14,7 +16,13 @@ function Input({ label, id, error, as = "input", children, ...rest }) {
         </label>
       )}
       <Tag id={id} className={`input-field ${error ? "input-field-error" : ""}`} {...rest}>
-        {children}
+        {options
+          ? options.map((opt) => (
+              <option key={opt.value} value={opt.value}>
+                {opt.label}
+              </option>
+            ))
+          : children}
       </Tag>
       {error && <span className="input-error-text">{error}</span>}
     </div>

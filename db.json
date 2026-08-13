@@ -12,7 +12,7 @@
         "React",
         "Node.js"
       ],
-      "status": "New",
+      "status": "Selected",
       "notes": "Strong portfolio, good communicator",
       "createdAt": "2026-08-01T10:00:00Z"
     },
@@ -99,6 +99,38 @@
       "notes": "",
       "createdAt": "2026-08-12T07:20:03.732Z",
       "id": "aFwoTzw"
+    },
+    {
+      "fullName": "Muhammad Aoun Khan",
+      "email": "aounkhan934@gmail.com",
+      "phone": "03121234567",
+      "location": "Pakistan",
+      "education": "computer science",
+      "experienceYears": 3,
+      "skills": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "status": "New",
+      "notes": "",
+      "createdAt": "2026-08-12T10:30:45.631Z",
+      "id": "kYYyDuF"
+    },
+    {
+      "fullName": "Muhammad Aoun Khan 1",
+      "email": "aounkhan934@gmail.com",
+      "phone": "03121234567",
+      "location": "Multan",
+      "education": "computer science",
+      "experienceYears": 2,
+      "skills": [
+        "python"
+      ],
+      "status": "New",
+      "notes": "",
+      "createdAt": "2026-08-12T10:47:38.510Z",
+      "id": "VYmBTys"
     }
   ]
 }

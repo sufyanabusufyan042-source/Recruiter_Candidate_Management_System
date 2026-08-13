@@ -1,43 +1,62 @@
-
-// Shared fetch wrapper — sab teammates isi ko use karein API calls ke liye.
-// json-server mock backend http://localhost:3001 par chal raha hota hai.
-
-const BASE_URL = "http://localhost:3001";
-
 /**
- * Generic request helper. Throws an Error with a readable message on
- * any non-2xx response so callers can catch() it and show <Alert type="error" />.
+ * Shared API utility.
+ * Wraps the native fetch() call, adds JSON headers, and normalizes errors
+ * so every page in the app handles loading/error states the same way.
  */
-async function request(path, options = {}) {
-  const response = await fetch(`${BASE_URL}${path}`, {
-    headers: {
-      "Content-Type": "application/json",
-      ...(options.headers || {}),
-    },
-    ...options,
-  });
 
-  if (!response.ok) {
-    let message = `Request failed with status ${response.status}`;
-    try {
-      const errorBody = await response.json();
-      message = errorBody.message || message;
-    } catch {
-      // response body wasn't JSON, ignore
-    }
-    throw new Error(message);
+export const API_BASE_URL = 'http://localhost:3001'
+
+class ApiError extends Error {
+  constructor(message, status) {
+    super(message)
+    this.name = 'ApiError'
+    this.status = status
+  }
+}
+
+async function request(path, options = {}) {
+  const url = `${API_BASE_URL}${path}`
+
+  let response
+  try {
+    response = await fetch(url, {
+      headers: {
+        'Content-Type': 'application/json',
+        ...(options.headers || {}),
+      },
+      ...options,
+    })
+  } catch {
+    // json-server not running, no internet, CORS issue, etc.
+    throw new ApiError(
+      'Could not reach the server. Please check your connection and make sure the API is running.',
+      0
+    )
   }
 
-  // DELETE often returns no body
-  if (response.status === 204) return null;
+  if (!response.ok) {
+    let message = `Request failed with status ${response.status}`
+    try {
+      const errorBody = await response.json()
+      if (errorBody && errorBody.message) message = errorBody.message
+    } catch {
+      // response had no JSON body, keep default message
+    }
+    throw new ApiError(message, response.status)
+  }
 
-  return response.json();
+  // DELETE requests on json-server return an empty body
+  if (response.status === 204) return null
+
+  return response.json()
 }
 
 export const api = {
-  get: (path) => request(path, { method: "GET" }),
-  post: (path, body) => request(path, { method: "POST", body: JSON.stringify(body) }),
-  put: (path, body) => request(path, { method: "PUT", body: JSON.stringify(body) }),
-  patch: (path, body) => request(path, { method: "PATCH", body: JSON.stringify(body) }),
-  delete: (path) => request(path, { method: "DELETE" }),
-};
+  get: (path) => request(path, { method: 'GET' }),
+  post: (path, body) => request(path, { method: 'POST', body: JSON.stringify(body) }),
+  put: (path, body) => request(path, { method: 'PUT', body: JSON.stringify(body) }),
+  patch: (path, body) => request(path, { method: 'PATCH', body: JSON.stringify(body) }),
+  delete: (path) => request(path, { method: 'DELETE' }),
+}
+
+export { ApiError }
