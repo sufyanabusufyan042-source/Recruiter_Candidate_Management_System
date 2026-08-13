@@ -14,12 +14,10 @@ const STATUS_OPTIONS = ["All", "New", "Interview", "Selected", "Rejected"];
 function CandidateList() {
   const navigate = useNavigate();
 
-  // Data + request state — 3 states handled: loading, error, empty
   const [candidates, setCandidates] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  // Search + filter state
   const [searchTerm, setSearchTerm] = useState("");
   const [statusFilter, setStatusFilter] = useState("All");
 
@@ -30,9 +28,11 @@ function CandidateList() {
   async function fetchCandidates() {
     setIsLoading(true);
     setError(null);
+
     try {
       const data = await candidateService.getAll();
-      setCandidates(data);
+
+      setCandidates(Array.isArray(data) ? data : data.candidates || []);
     } catch (err) {
       setError(err.message || "Failed to load candidates.");
     } finally {
@@ -40,19 +40,21 @@ function CandidateList() {
     }
   }
 
-  // Filtering happens client-side on already-fetched data.
   const filteredCandidates = useMemo(() => {
     const term = searchTerm.trim().toLowerCase();
 
     return candidates.filter((candidate) => {
-      const matchesStatus = statusFilter === "All" || candidate.status === statusFilter;
+      const matchesStatus =
+        statusFilter === "All" || candidate.status === statusFilter;
 
       if (!term) return matchesStatus;
 
       const matchesSearch =
         candidate.fullName?.toLowerCase().includes(term) ||
         candidate.email?.toLowerCase().includes(term) ||
-        candidate.skills?.some((skill) => skill.toLowerCase().includes(term));
+        candidate.skills?.some((skill) =>
+          skill.toLowerCase().includes(term)
+        );
 
       return matchesStatus && matchesSearch;
     });
@@ -63,11 +65,18 @@ function CandidateList() {
       <div className="candidate-list-header">
         <div>
           <h2 className="candidate-list-title">Candidates</h2>
+
           <p className="candidate-list-subtitle">
-            {isLoading ? "Loading..." : `${filteredCandidates.length} of ${candidates.length} candidates`}
+            {isLoading
+              ? "Loading..."
+              : `${filteredCandidates.length} of ${candidates.length} candidates`}
           </p>
         </div>
-        <Button variant="primary" onClick={() => navigate("/candidates/add")}>
+
+        <Button
+          variant="primary"
+          onClick={() => navigate("/candidates/add")}
+        >
           + Add Candidate
         </Button>
       </div>
@@ -79,7 +88,13 @@ function CandidateList() {
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
         />
-        <Input id="status-filter" as="select" value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)}>
+
+        <Input
+          id="status-filter"
+          as="select"
+          value={statusFilter}
+          onChange={(e) => setStatusFilter(e.target.value)}
+        >
           {STATUS_OPTIONS.map((option) => (
             <option key={option} value={option}>
               {option}
@@ -93,6 +108,7 @@ function CandidateList() {
       {!isLoading && error && (
         <div className="candidate-list-error">
           <Alert type="error">{error}</Alert>
+
           <Button variant="secondary" onClick={fetchCandidates}>
             Retry
           </Button>
@@ -107,7 +123,11 @@ function CandidateList() {
               : "No candidates match your search or filter."
           }
           actionLabel={candidates.length === 0 ? "Add Candidate" : undefined}
-          onAction={candidates.length === 0 ? () => navigate("/candidates/add") : undefined}
+          onAction={
+            candidates.length === 0
+              ? () => navigate("/candidates/add")
+              : undefined
+          }
         />
       )}
 
@@ -120,9 +140,13 @@ function CandidateList() {
             <span>Skills</span>
             <span>Status</span>
           </div>
+
           <div className="candidate-table-body">
             {filteredCandidates.map((candidate) => (
-              <CandidateCard key={candidate.id} candidate={candidate} />
+              <CandidateCard
+                key={candidate.id || candidate._id}
+                candidate={candidate}
+              />
             ))}
           </div>
         </div>
@@ -132,3 +156,7 @@ function CandidateList() {
 }
 
 export default CandidateList;
+
+
+
+

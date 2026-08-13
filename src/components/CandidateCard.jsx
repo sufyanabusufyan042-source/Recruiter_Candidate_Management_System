@@ -7,11 +7,21 @@ import "./CandidateCard.css";
  * Represents one candidate — rendered as a table row on desktop
  * and collapses into a stacked card on mobile (pure CSS, no JS branching).
  */
-function CandidateCard({ candidate }) {
-  const { id, fullName, email, location, experienceYears, skills, status } = candidate;
+  function CandidateCard({ candidate }) {
+  const {
+  id,
+  _id,
+  fullName,
+  email,
+  location,
+  experienceYears,
+  skills,
+  status,
+  } = candidate;
 
+const candidateId = id || _id;
   return (
-    <Link to={`/candidates/${id}`} className="candidate-row">
+    <Link to={`/candidates/${candidateId}`} className="candidate-row">
       <div className="candidate-row-cell candidate-row-name" data-label="Candidate">
         <span className="candidate-avatar">{getInitials(fullName)}</span>
         <div>

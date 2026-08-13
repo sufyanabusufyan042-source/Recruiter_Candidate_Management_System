@@ -4,7 +4,7 @@
  * so every page in the app handles loading/error states the same way.
  */
 
-export const API_BASE_URL = 'http://localhost:3001'
+export const API_BASE_URL = 'http://192.168.18.12:5000/api'
 
 class ApiError extends Error {
   constructor(message, status) {
@@ -20,9 +20,10 @@ async function request(path, options = {}) {
   let response
   try {
     response = await fetch(url, {
+      credentials: 'include',
       headers: {
-        'Content-Type': 'application/json',
-        ...(options.headers || {}),
+      'Content-Type': 'application/json',
+      ...(options.headers || {}),
       },
       ...options,
     })

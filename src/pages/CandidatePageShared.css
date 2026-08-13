@@ -29,3 +29,74 @@
     padding: 16px;
   }
 }
+
+/* Profile & Settings pages */
+.page {
+  padding: 24px;
+}
+
+.page-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #111827;
+  margin: 0 0 20px 0;
+}
+
+.profile-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 24px;
+}
+
+.profile-avatar-lg {
+  width: 72px;
+  height: 72px;
+  min-width: 72px;
+  border-radius: 50%;
+  background-color: var(--color-primary-light);
+  color: var(--color-primary-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.5rem;
+}
+
+.profile-info {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+
+.profile-row {
+  display: flex;
+  gap: 8px;
+}
+
+.profile-label {
+  font-weight: 600;
+  color: var(--color-text);
+  min-width: 70px;
+}
+
+.profile-value {
+  color: var(--color-neutral, #6b7280);
+}
+
+.settings-card {
+  padding: 24px;
+}
+
+@media (max-width: 480px) {
+  .page {
+    padding: 16px;
+  }
+
+  .profile-card {
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+  }
+}

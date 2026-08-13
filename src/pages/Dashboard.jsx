@@ -20,33 +20,80 @@ const STAT_CARDS = [
 
 export default function Dashboard() {
   const [candidates, setCandidates] = useState([])
-  const [status, setStatus] = useState('loading') // 'loading' | 'success' | 'error'
+  const [status, setStatus] = useState('loading')
   const [errorMessage, setErrorMessage] = useState('')
 
   const loadCandidates = async () => {
     setStatus('loading')
     setErrorMessage('')
+
     try {
       const data = await candidateService.getAll()
-      setCandidates(data)
+
+      console.log('CANDIDATE DATA:', data)
+
+      setCandidates(Array.isArray(data) ? data : data.candidates || [])
       setStatus('success')
     } catch (err) {
       const message =
-        err instanceof ApiError ? err.message : 'Something went wrong while loading the dashboard.'
+        err instanceof ApiError
+          ? err.message
+          : 'Something went wrong while loading the dashboard.'
+
       setErrorMessage(message)
       setStatus('error')
     }
   }
 
-  useEffect(() => {
-    loadCandidates()
-  }, [])
+useEffect(() => {
+  let cancelled = false
+
+  const load = async () => {
+    setStatus('loading')
+    setErrorMessage('')
+
+    try {
+      const data = await candidateService.getAll()
+
+      if (!cancelled) {
+        setCandidates(Array.isArray(data) ? data : data.candidates || [])
+        setStatus('success')
+      }
+    } catch (err) {
+      if (!cancelled) {
+        const message =
+          err instanceof ApiError
+            ? err.message
+            : 'Something went wrong while loading the dashboard.'
+
+        setErrorMessage(message)
+        setStatus('error')
+      }
+    }
+  }
+
+  load()
+
+  return () => {
+    cancelled = true
+  }
+}, [])
 
   const stats = useMemo(() => {
-    const counts = { total: candidates.length, New: 0, Interview: 0, Selected: 0, Rejected: 0 }
+    const counts = {
+      total: candidates.length,
+      New: 0,
+      Interview: 0,
+      Selected: 0,
+      Rejected: 0,
+    }
+
     candidates.forEach((c) => {
-      if (counts[c.status] !== undefined) counts[c.status] += 1
+      if (counts[c.status] !== undefined) {
+        counts[c.status] += 1
+      }
     })
+
     return counts
   }, [candidates])
 
@@ -85,6 +132,7 @@ export default function Dashboard() {
       <Card className="dashboard__recent">
         <div className="dashboard__recent-header">
           <h2 className="dashboard__recent-title">Recent Candidates</h2>
+
           <Link to="/candidates" className="dashboard__view-all">
             View all →
           </Link>
@@ -103,14 +151,22 @@ export default function Dashboard() {
         ) : (
           <ul className="recent-list">
             {recentCandidates.map((c) => (
-              <li key={c.id} className="recent-list__item">
-                <Link to={`/candidates/${c.id}`} className="recent-list__link">
+              <li key={c.id || c._id} className="recent-list__item">
+                <Link
+                  to={`/candidates/${c.id || c._id}`}
+                  className="recent-list__link"
+                >
                   <div className="recent-list__main">
-                    <span className="recent-list__name">{c.fullName}</span>
+                    <span className="recent-list__name">
+                      {c.fullName || c.name}
+                    </span>
+
                     <span className="recent-list__meta">
-                      {c.location} · Applied {formatDate(c.createdAt)}
+                      {c.location || '—'} · Applied{' '}
+                      {formatDate(c.createdAt)}
                     </span>
                   </div>
+
                   <StatusBadge status={c.status} />
                 </Link>
               </li>
